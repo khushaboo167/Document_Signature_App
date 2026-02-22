@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Signature App - Professional Digital Signing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h2.96l-2.87 4.12h2.6L12 17.58l-3.82-4.58z"/>
+                </svg>
+                <span>SignPro</span>
+            </div>
+            <div class="nav-controls">
+                <button id="darkModeToggle" class="nav-btn" title="Toggle Dark Mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <button id="settingsBtn" class="nav-btn" title="Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m3.08 3.08l4.24 4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m3.08-3.08l4.24-4.24M19.78 19.78l-4.24-4.24m-3.08-3.08l-4.24-4.24"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>📄 Document Signature App</h1>
+            <p>Professional digital document signing with advanced features</p>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-value" id="docsProcessed">0</span>
+                    <span class="stat-label">Documents Signed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="signaturesCreated">0</span>
+                    <span class="stat-label">Signatures Created</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Upload</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Preview</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Sign</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="4">
+                    <span class="step-number">4</span>
+                    <span class="step-label">Download</span>
+                </div>
+            </div>
+
+            <section class="upload-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Step 1: Upload Document</h2>
+                        <div class="header-badges">
+                            <span class="badge">Max 10MB</span>
+                            <span class="badge">Images & PDF</span>
+                        </div>
+                    </div>
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="upload-main">Drag and drop your document here</p>
+                        <p class="upload-sub">or click to browse from your device</p>
+                        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.docx" hidden>
+                    </div>
+                    <div id="fileInfo" style="display:none;" class="file-info">
+                        <div class="file-details">
+                            <div class="file-icon">📄</div>
+                            <div class="file-meta">
+                                <p class="file-name" id="fileName"></p>
+                                <p class="file-size" id="fileSize"></p>
+                            </div>
+                        </div>
+                        <button id="clearFile" class="btn-secondary-small">✕ Replace</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="document-section" id="documentSection" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Step 2: View Document</h2>
+                        <div class="view-controls">
+                            <button id="zoomIn" class="control-btn" title="Zoom In">🔍+</button>
+                            <button id="zoomOut" class="control-btn" title="Zoom Out">🔍−</button>
+                            <button id="resetZoom" class="control-btn" title="Reset">↺</button>
+                        </div>
+                    </div>
+                    <div id="documentPreview" class="document-preview">
+                        <img id="previewImage" src="" alt="Document Preview" style="display:none;">
+                        <div id="pdfPreview" style="display:none;" class="pdf-preview">📄 PDF Preview</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="signature-section" id="signatureSection" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Step 3: Draw Your Signature</h2>
+                        <div class="signature-info">
+                            <span class="info-badge" id="strokeCount">0 strokes</span>
+                        </div>
+                    </div>
+                    <div class="signature-controls-top">
+                        <div class="control-group">
+                            <label>Pen Color:</label>
+                            <input type="color" id="penColor" value="#000000" class="color-picker-large">
+                        </div>
+                        <div class="control-group">
+                            <label>Pen Size:</label>
+                            <div class="size-control-wrapper">
+                                <input type="range" id="penSize" min="1" max="5" value="2" class="size-slider-large">
+                                <span id="penSizeDisplay" class="size-display">2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper-large">
+                        <div class="signature-canvas-label">✍️ Sign Here</div>
+                        <canvas id="signaturePad" width="800" height="300"></canvas>
+                    </div>
+                    <div class="signature-buttons-row">
+                        <button id="undoSignature" class="btn-undo">↶ UNDO</button>
+                        <button id="clearSignature" class="btn-clear">CLEAR SIGNATURE</button>
+                        <button id="acceptSignature" class="btn-accept">✓ ACCEPT SIGNATURE</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="positioning-section" id="positioningSection" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Step 3.5: Position Signature</h2>
+                        <p class="card-description">Click where you want to place your signature on the document</p>
+                    </div>
+                    <div class="signature-guide">
+                        <div class="guide-badge">📋 Common signing positions:</div>
+                        <div class="guide-positions">
+                            <button class="guide-btn" data-position="bottom-right" title="Bottom Right (Most Common)">Bottom Right</button>
+                            <button class="guide-btn" data-position="bottom-left" title="Bottom Left">Bottom Left</button>
+                            <button class="guide-btn" data-position="top-right" title="Top Right">Top Right</button>
+                            <button class="guide-btn" data-position="center" title="Center">Center</button>
+                        </div>
+                    </div>
+                    <div id="positioningPreview" class="positioning-preview">
+                        <img id="positioningImage" src="" alt="Document for positioning">
+                        <div id="signatureGuideOverlay" class="signature-guide-overlay"></div>
+                    </div>
+                    <div class="positioning-buttons">
+                        <button id="backToSign" class="btn-secondary">← Back to Sign</button>
+                        <button id="applySignature" class="btn-primary">Apply Signature</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="result-section" id="resultSection" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Step 4: Signature Applied</h2>
+                        <div class="result-badges">
+                            <span class="badge-success">✓ Signed</span>
+                            <span class="timestamp" id="signTimestamp"></span>
+                        </div>
+                    </div>
+                    <div id="resultPreview" class="result-preview">
+                        <img id="resultImage" src="" alt="Signed Document">
+                    </div>
+                    <div class="result-buttons">
+                        <button id="printDocument" class="btn-secondary">🖨️ Print</button>
+                        <button id="downloadDocument" class="btn-primary">⬇️ Download PNG</button>
+                        <button id="downloadPDF" class="btn-secondary">📄 Download PDF</button>
+                        <button id="startOver" class="btn-secondary">🔄 New Document</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="history-section" id="historySection">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📋 Signed Documents History</h2>
+                        <div class="history-controls">
+                            <button id="refreshHistory" class="control-btn" title="Refresh">🔄</button>
+                            <button id="clearHistoryBtn" class="control-btn" title="Clear">🗑️</button>
+                        </div>
+                    </div>
+                    <div id="historyList" class="history-list">
+                        <div class="empty-state">
+                            <p>📭 No signed documents yet</p>
+                            <p class="empty-sub">Your signed documents will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="notification" class="notification" style="display:none;"></div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <p>SignPro - Your trusted digital signature solution</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Fast & Secure</li>
+                        <li>Client-Side Processing</li>
+                        <li>No Data Storage</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <p>&copy; 2026 SignPro | Secure & Private</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="modal-close" id="closeSettings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label class="setting-item">
+                        <input type="checkbox" id="autoDownload" checked>
+                        <span>Auto-download after signing</span>
+                    </label>
+                    <label class="setting-item">
+                        <input type="checkbox" id="showTimestamp" checked>
+                        <span>Show timestamp on signature</span>
+                    </label>
+                    <label class="setting-item">
+                        <input type="checkbox" id="enableHistory" checked>
+                        <span>Enable signature history</span>
+                    </label>
+                </div>
+                <div class="settings-group">
+                    <label>Default Pen Color</label>
+                    <input type="color" id="defaultPenColor" value="#000000" class="color-picker">
+                </div>
+                <div class="settings-group">
+                    <label>Default Pen Size</label>
+                    <input type="range" id="defaultPenSize" min="1" max="5" value="2" class="size-slider">
+                </div>
+                <div class="settings-group">
+                    <button id="clearHistory" class="btn-danger">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Details Modal -->
+    <div id="documentDetailsModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Document Details</h3>
+                <button class="modal-close" id="closeDocDetails">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="details-container">
+                    <div class="detail-item">
+                        <span class="detail-label">File Name:</span>
+                        <span class="detail-value" id="detailFileName"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Signed Date:</span>
+                        <span class="detail-value" id="detailSignedDate"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">File Size:</span>
+                        <span class="detail-value" id="detailFileSize"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Signature Position:</span>
+                        <span class="detail-value" id="detailPosition"></span>
+                    </div>
+                </div>
+                <div class="thumbnail-preview">
+                    <img id="detailThumbnail" src="" alt="Document Thumbnail">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="utils.js"></script>
+    <script src="optimizer.js"></script>
+    <script src="shortcuts.js"></script>
+    <script src="script.js"></script>
+    <script src="signature.js"></script>
+</body>
+</html>
